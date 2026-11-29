@@ -91,6 +91,16 @@ def launcher(draw, background=True, safe=False):
     face(draw, "dog", True)
 
 
+def monochrome(draw):
+    for bounds in [(36, 64, 96, 172), (161, 64, 221, 172), (58, 54, 199, 193)]:
+        draw.ellipse(bounds, fill="white")
+    for x in [105, 151]:
+        draw.ellipse((x-9, 119, x+9, 142), fill=(0, 0, 0, 0))
+    draw.rounded_rectangle((117, 144, 139, 158), radius=6, fill=(0, 0, 0, 0))
+    draw.arc((112, 151, 128, 172), 12, 134, fill=(0, 0, 0, 0), width=3)
+    draw.arc((128, 151, 144, 172), 45, 169, fill=(0, 0, 0, 0), width=3)
+
+
 def icon(draw, key):
     c = "#ffffff"
 
@@ -209,12 +219,11 @@ def main():
         art(72, lambda draw: icon(draw, key)).save(ROOT / "ui" / f"ic_{key}.png")
     art(192, launcher).save(ROOT / "icon.png")
     art(432, lambda draw: draw.rectangle((0, 0, 256, 256), fill="#8fc5b0")).save(ROOT / "icon_background.png")
-    art(432, lambda draw: launcher(draw, False, True)).resize((307, 307), Image.Resampling.LANCZOS).save(ROOT / "ui" / "launcher_face.png")
-    foreground = Image.new("RGBA", (432, 432))
-    portrait = Image.open(ROOT / "ui" / "launcher_face.png")
-    foreground.alpha_composite(portrait, (62, 62))
-    foreground.save(ROOT / "icon_foreground.png")
-    (ROOT / "ui" / "launcher_face.png").unlink()
+    for name, painter in [("foreground", lambda draw: launcher(draw, False, True)),
+                          ("monochrome", monochrome)]:
+        foreground = Image.new("RGBA", (432, 432))
+        foreground.alpha_composite(art(307, painter), (62, 62))
+        foreground.save(ROOT / f"icon_{name}.png")
     write_audio(ROOT / "audio" / "vila.wav", 64*.285, music)
     for key, sequence in {
         "tap": [84], "adopt": [72, 76, 79, 84], "bath": [79, 85, 88],
