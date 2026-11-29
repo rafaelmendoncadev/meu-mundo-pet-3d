@@ -31,7 +31,7 @@ A suíte cobre toque, movimento, salto, câmera, adoção, seguimento, cuidados,
 
 ## Compilar para Android
 
-1. Instale o Godot 4.6.3 e os templates de exportação correspondentes. Instale o JDK 17 e o Android SDK com Platform Tools e Build Tools 35.0.1. Configure os caminhos em **Configurações do Editor → Exportação → Android**. Veja o [guia oficial de exportação Android](https://docs.godotengine.org/en/4.6/tutorials/export/exporting_for_android.html).
+1. Instale o Godot 4.6.3 e os templates de exportação correspondentes. Instale o JDK 17 e o Android SDK com Platform Tools e Build Tools 36.1.0 e Platform 36. Configure os caminhos em **Configurações do Editor → Exportação → Android**. Veja o [guia oficial de exportação Android](https://docs.godotengine.org/en/4.6/tutorials/export/exporting_for_android.html).
 2. Em **Projeto → Exportar**, selecione **Android APK** e exporte com a assinatura de depuração do editor. Pela linha de comando:
 
    ```bash
@@ -40,9 +40,9 @@ A suíte cobre toque, movimento, salto, câmera, adoção, seguimento, cuidados,
    godot --headless --path . --export-debug "Android APK" dist/Meu-Mundo-Pet-3D.apk
    ```
 
-3. Para AAB, instale o template de compilação Android em **Projeto → Instalar modelo de compilação Android**. O preset **Android AAB** usa Gradle e requer os componentes adicionais indicados no guia oficial. Para publicar, configure sua chave de distribuição na seção **Keystore** do preset e faça a exportação release. Mantenha a chave e as credenciais fora do repositório.
+3. Para AAB, instale o template de compilação Android em **Projeto → Instalar modelo de compilação Android**. O preset **Android AAB** usa Gradle e requer o NDK 29.0.14206865 e os componentes adicionais indicados no guia oficial. Para publicar, configure sua chave de distribuição na seção **Keystore** do preset e faça a exportação release. Mantenha a chave e as credenciais fora do repositório.
 
-O APK de teste é gravado em `dist/Meu-Mundo-Pet-3D.apk` e inclui ARM de 64 e 32 bits e x86_64 para emulação. O identificador Android é `com.meumundopet.vila`.
+O APK de teste é gravado em `dist/Meu-Mundo-Pet-3D.apk` e inclui ARM de 64 e 32 bits e x86_64 para emulação. Requer Android 7.0 ou superior. O identificador Android é `com.meumundopet.vila`.
 
 ## Estrutura
 
