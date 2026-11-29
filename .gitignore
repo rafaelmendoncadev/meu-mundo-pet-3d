@@ -1,0 +1,6 @@
+.godot/
+android/
+dist/*
+!dist/.gdignore
+*.keystore
+*.jks

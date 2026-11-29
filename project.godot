@@ -1,0 +1,39 @@
+; Projeto Godot 4
+config_version=5
+
+[application]
+config/name="Meu Mundo Pet 3D"
+config/description="Adote e cuide dos seus amigos numa vila em 3D."
+config/version="0.1.0"
+run/main_scene="res://scenes/game.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/quit_on_go_back=false
+config/icon="res://assets/icon.png"
+boot_splash/bg_color=Color(0.16, 0.25, 0.39, 1)
+boot_splash/image="res://assets/icon.png"
+boot_splash/use_filter=true
+
+[autoload]
+Profile="*res://scripts/profile.gd"
+Sound="*res://scripts/sound.gd"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[input_devices]
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+lights_and_shadows/directional_shadow/size=1024
+environment/defaults/default_clear_color=Color(0.682, 0.85, 0.97, 1)
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=1
